@@ -12,6 +12,15 @@ export default defineConfig({
   ],
   server: {
     port: 5176,
+    proxy: {
+
+      '/api': {
+
+        target: 'http://localhost:5176/',
+        changeOrigin: true,
+      },
+    },
+    cors: false
   },
   resolve: {
     alias: {
