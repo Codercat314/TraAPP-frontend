@@ -10,7 +10,9 @@
     const newWorkoutFar = ref()
     const newWorkoutBorg = ref(13)
     const activities = ref(["biking", "walking", "running"])
+    const workouts = ref(["biking", "walking", "running"])
 const url = "http://localhost:8080/api/v1/newActivity/"
+const url1 = "http://localhost:8080/api/v1/workout/"
 
 
 async function getList(){
@@ -24,21 +26,36 @@ async function getList(){
     }
 }
 
-function saveWorkout(){
+async function getWorkouts(){
+    let returnFetch = await useFetch(url1, "GET")
+    console.log(returnFetch)
+    if (returnFetch.error != "no error") {
+        console.log(returnFetch.error)
+    } else {
+        console.log("Workouts successfully fetched")
+        workouts.value = returnFetch.data
+    }
+}
+
+async function saveWorkout(){
  let newWorkout = {
     date : newWorkoutDate.value,
     comment : newWorkoutDesc.value,
     borg: newWorkoutBorg.value,
-    what: newWorkoutWhat.value.name,
-    time: newWorkoutTime
+    what: newWorkoutWhat.value.id,
+    time: newWorkoutTime.value,
+    far: newWorkoutFar.value
  }
 
  console.log(newWorkout)
  
- console.log(newWorkoutWhat.value.farBool)
+ let returnFetch = await useFetch(url1, "POST", newWorkout)
+    console.log(returnFetch)
+getList()
 }
 
 getList()
+getWorkouts()
 
     </script>
 
@@ -66,5 +83,9 @@ getList()
             <br>
         </div>
     <button @click="saveWorkout">Add workout</button>
+
+    <div v-for="workout in workouts" :key="workout.id">
+      <p><span> {{ workout.comment }} </span> <span v-on:click="deleteWorkout(workout.id)">❌</span></p>
+    </div>
   </main>
 </template>
