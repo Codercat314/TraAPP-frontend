@@ -3,10 +3,10 @@ import VueApexCharts from 'vue3-apexcharts'
 import { ref } from 'vue'
 
 
-import { storeToRefs } from 'pinia'
-import { useGraphData } from '@/stores/graphdata'
+//import { storeToRefs } from 'pinia'
+//import { useGraphData } from '@/stores/graphdata'
 
-const { graphInput } = storeToRefs(useGraphData())
+//const { graphInput } = storeToRefs(useGraphData())
 
 
 const chartOptions = ref({
