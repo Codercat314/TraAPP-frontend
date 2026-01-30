@@ -54,6 +54,19 @@ async function saveWorkout(){
 getList()
 }
 
+async function deleteWorkout(id){
+  let returnFetch = await useFetch(url1 + id, "DELETE")
+
+  if (returnFetch.error != "no error") {
+    console.log(returnFetch)
+  } else {
+    
+    console.log("Workout successfully deleted")
+    getWorkouts()
+  }
+
+}
+
 getList()
 getWorkouts()
 
